@@ -85,8 +85,12 @@ async function loadProfessionalProfile() {
         const profileImage = document.getElementById("profileImage");
 
         profileImage.src = professional.photoUrl
-            ? `${BACKEND_URL}${professional.photoUrl}`
-            : DEFAULT_PHOTO;
+    ? (
+        professional.photoUrl.startsWith("http")
+            ? professional.photoUrl
+            : `${BACKEND_URL}${professional.photoUrl}`
+      )
+    : DEFAULT_PHOTO;
 
         profileImage.alt = `Foto de ${professional.fullname}`;
 
