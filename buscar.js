@@ -1,6 +1,6 @@
 
-const API_URL = "http://localhost:3000/api/professionals";
-const API_BASE = "http://localhost:3000";
+const API_URL = "https://bairroservices-backend.onrender.com/api/professionals";
+const API_BASE = "https://bairroservices-backend.onrender.com";
 
 // Normalize text so searches ignore accents and uppercase/lowercase.
 function normalizeText(value) {
