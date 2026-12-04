@@ -333,7 +333,7 @@ async function deleteReview(reviewId, button) {
         alert(error.message);
 
         button.disabled = false;
-        button.textContent = "Excluir avaliaÃ§Ã£o";
+        button.textContent = "Excluir avaliaçõe";
     }
 }
 
@@ -347,7 +347,7 @@ async function loadMyReviews() {
     }
 
     reviewsStatus.hidden = false;
-    reviewsStatus.textContent = "Carregando suas avaliaÃ§Ãµes...";
+    reviewsStatus.textContent = "Carregando suas avaliações...";
 
     reviewsError.hidden = true;
     emptyReviews.hidden = true;
@@ -376,7 +376,7 @@ async function loadMyReviews() {
 
         if (!response.ok) {
             throw new Error(
-                data.message || "NÃ£o foi possÃ­vel carregar suas avaliaÃ§Ãµes."
+                data.message || "Não foi possível carregar suas avaliações."
             );
         }
 
@@ -424,7 +424,7 @@ if (!token || !savedUser) {
             reviewsError.hidden = false;
 
             reviewsError.textContent =
-                "Esta pÃ¡gina estÃ¡ disponÃ­vel somente para clientes.";
+                "Esta página está disponível somente para clientes.";
 
         } else {
             loadMyReviews();

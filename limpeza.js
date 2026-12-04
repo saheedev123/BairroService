@@ -19,7 +19,7 @@ async function loadProfissionaisLimpeza() {
         );
 
         if (!response.ok) {
-            throw new Error("NÃ£o foi possÃ­vel carregar os profissionais.");
+            throw new Error("Não foi possível carregar os profissionais.");
         }
 
         const data = await response.json();
@@ -34,7 +34,7 @@ async function loadProfissionaisLimpeza() {
         console.error("Erro:", error);
 
         container.innerHTML = `
-            <p>NÃ£o foi possÃ­vel carregar os profissionais de limpeza.
+            <p>Não foi possível carregar os profissionais de limpeza.
             Verifique se o servidor estÃ¡ funcionando.</p>
         `;
     }
@@ -47,7 +47,7 @@ function displayProfissionaisLimpeza(list) {
 
     if (list.length === 0) {
         container.innerHTML = `
-            <p>Nenhum profissional de limpeza encontrado nesta regiÃ£o.</p>
+            <p>Nenhum profissional de limpeza encontrado nesta região.</p>
         `;
         return;
     }
@@ -107,9 +107,9 @@ function displayProfissionaisLimpeza(list) {
 
         reviewText.textContent = totalReviews > 0
             ? `${averageRating.toFixed(1)} (${totalReviews} ${
-                totalReviews === 1 ? "avaliaÃ§Ã£o" : "avaliaÃ§Ãµes"
+                totalReviews === 1 ? "avaliação" : "avaliaçãos"
               })`
-            : "Ainda sem avaliaÃ§Ãµes";
+            : "Ainda sem avaliaçãos";
 
         review.append(stars, reviewText);
 

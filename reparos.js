@@ -19,7 +19,7 @@ async function loadProfissionaisReparos() {
         );
 
         if (!response.ok) {
-            throw new Error("NÃ£o foi possÃ­vel carregar os profissionais.");
+            throw new Error("Não foi possível carregar os profissionais.");
         }
 
         const data = await response.json();
@@ -35,7 +35,7 @@ async function loadProfissionaisReparos() {
         console.error("Erro:", error);
 
         container.innerHTML = `
-            <p>NÃ£o foi possÃ­vel carregar os profissionais de reparos.
+            <p>Não foi possã­vel carregar os profissionais de reparos.
             Verifique se o servidor estÃ¡ funcionando.</p>
         `;
     }
@@ -49,7 +49,7 @@ function displayProfissionaisReparos(list) {
 
     if (list.length === 0) {
         container.innerHTML = `
-            <p>Nenhum profissional de reparos encontrado nesta regiÃ£o.</p>
+            <p>Nenhum profissional de reparos encontrado nesta região.</p>
         `;
         return;
     }
@@ -109,7 +109,7 @@ function displayProfissionaisReparos(list) {
 
         reviewText.textContent = totalReviews > 0
             ? `${averageRating.toFixed(1)} (${totalReviews} ${
-                totalReviews === 1 ? "avaliaÃ§Ã£o" : "avaliaÃ§Ãµes"
+                totalReviews === 1 ? "avaliação" : "avaliações"
               })`
             : "Ainda sem avaliaÃ§Ãµes";
 

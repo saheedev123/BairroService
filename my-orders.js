@@ -32,7 +32,7 @@ function displayOrders(orders) {
     if (!orders.length) {
         ordersContainer.innerHTML = `
             <div class="orders-empty">
-                <h3>VocÃª ainda nÃ£o fez nenhuma solicitaÃ§Ã£o.</h3>
+                <h3>Você ainda não fez nenhuma solicitação.</h3>
                 <p>Explore os pequenos negÃ³cios e encontre produtos!</p>
                 <a href="pequenos-negocios.html">
                     Explorar negÃ³cios
@@ -113,7 +113,7 @@ if (currentStatus === "Aceito") {
 async function loadOrders() {
 
     if (!token) {
-        alert("FaÃ§a login para visualizar suas solicitaÃ§Ãµes.");
+        alert("Faça login para ver suas solicitações.");
         window.location.href = "login.html";
         return;
     }
@@ -133,7 +133,7 @@ async function loadOrders() {
 
         if (!response.ok) {
             throw new Error(
-                data.message || "NÃ£o foi possÃ­vel carregar suas solicitaÃ§Ãµes."
+                data.message || "Não foi possível carregar suas solicitações."
             );
         }
 

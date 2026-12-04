@@ -19,10 +19,10 @@ const DEFAULT_BUSINESS_CATEGORIES = {
     food: "Comidas e lanches",
     bakery: "Bolos e padarias",
     clothing: "Roupas e moda",
-    joias: "Joias e acessÃ³rios",
-    beauty: "Beleza e cosmÃ©ticos",
-    electronics: "EletrÃ´nicos",
-    other: "Outros negÃ³cios"
+    joias: "Joias e acessórios",
+    beauty: "Beleza e cosméticos",
+    electronics: "Eletrônicos",
+    other: "Outros negócios"
 };
 
 
@@ -40,7 +40,7 @@ function getBusinessCategory(value) {
 
     return DEFAULT_BUSINESS_CATEGORIES[normalized] ||
         value ||
-        "Pequeno negÃ³cio";
+        "Pequeno negócio";
 }
 
 
@@ -63,7 +63,7 @@ function displayBusinessProducts(products, whatsappLink, businessName) {
         productsContainer.innerHTML = `
             <div class="business-empty">
                 <h3>Nenhum produto cadastrado ainda</h3>
-                <p>Volte em breve para conhecer os produtos deste negÃ³cio.</p>
+                <p>Volte em breve para conhecer os produtos deste negócio.</p>
             </div>
         `;
 
@@ -91,7 +91,7 @@ function displayBusinessProducts(products, whatsappLink, businessName) {
 
                 const placeholder = document.createElement("div");
                 placeholder.className = "product-image-placeholder";
-                placeholder.textContent = "Foto nÃ£o disponÃ­vel";
+                placeholder.textContent = "Foto não disponã­vel";
 
                 imageArea.appendChild(placeholder);
             };
@@ -102,7 +102,7 @@ function displayBusinessProducts(products, whatsappLink, businessName) {
 
             const placeholder = document.createElement("div");
             placeholder.className = "product-image-placeholder";
-            placeholder.textContent = "Foto nÃ£o disponÃ­vel";
+            placeholder.textContent = "Foto nÃ£o disponã­vel";
 
             imageArea.appendChild(placeholder);
         }
@@ -125,7 +125,7 @@ function displayBusinessProducts(products, whatsappLink, businessName) {
         const description = document.createElement("p");
         description.className = "public-product-description";
         description.textContent =
-            product.description || "Consulte o vendedor para mais informaÃ§Ãµes.";
+            product.description || "Consulte o vendedor para mais informações.";
 
         info.append(name, category, price, description);
 
@@ -213,7 +213,7 @@ function openProductEnquiry(product) {
 
     document.getElementById("sendOrderButton").disabled = false;
     document.getElementById("sendOrderButton").textContent =
-        "Enviar solicitaÃ§Ã£o";
+        "Enviar solicitação";
 
     section.hidden = false;
 
@@ -297,7 +297,7 @@ document.getElementById("orderEnquiryForm").addEventListener(
 
             if (!response.ok) {
                 throw new Error(
-                    data.message || "NÃ£o foi possÃ­vel enviar sua solicitaÃ§Ã£o."
+                    data.message || "Não foi possível enviar sua solicitação."
                 );
             }
 
@@ -341,7 +341,7 @@ document.getElementById("orderEnquiryForm").addEventListener(
             status.style.color = "#b83232";
 
             button.disabled = false;
-            button.textContent = "Enviar solicitaÃ§Ã£o";
+            button.textContent = "Enviar solicitação";
         }
     }
 );
@@ -352,7 +352,7 @@ async function loadBusinessProfile() {
     try {
 
         if (!businessId) {
-            throw new Error("IdentificaÃ§Ã£o do negÃ³cio nÃ£o encontrada.");
+            throw new Error("Identificação do negócio não encontrada.");
         }
 
         const response = await fetch(
@@ -363,7 +363,7 @@ async function loadBusinessProfile() {
 
         if (!response.ok) {
             throw new Error(
-                data.message || "NÃ£o foi possÃ­vel carregar este negÃ³cio."
+                data.message || "Não foi possível carregar este negócio."
             );
         }
 
@@ -371,10 +371,10 @@ async function loadBusinessProfile() {
         const products = data.products || [];
         // Save business contact details for product enquiries
 currentBusinessWhatsapp = business.whatsappLink || null;
-currentBusinessName = business.businessName || "o negÃ³cio";
+currentBusinessName = business.businessName || "o  negócio";
 
         if (!business) {
-            throw new Error("NegÃ³cio nÃ£o encontrado.");
+            throw new Error(" negócio não encontrado.");
         }
 
         // Display the business logo
@@ -402,16 +402,16 @@ if (business.logoUrl) {
         document.getElementById("publicBusinessNeighborhood").textContent =
             business.neighborhood
                 ? `ðŸ“ ${business.neighborhood}`
-                : "LocalizaÃ§Ã£o nÃ£o informada";
+                : "Localização não informada";
 
         document.getElementById("publicBusinessDescription").textContent =
             business.businessDescription ||
-            "ConheÃ§a os produtos deste pequeno negÃ³cio.";
+            "Conheça os produtos deste pequeno negócio.";
 
         document.getElementById("publicProductCount").textContent =
             data.totalProducts === 1
                 ? "1 produto disponÃ­vel"
-                : `${data.totalProducts || 0} produtos disponÃ­veis`;
+                : `${data.totalProducts || 0} produtos disponã­veis`;
 
         // Business cover image
         const cover = document.getElementById("businessCover");
@@ -446,7 +446,7 @@ if (business.logoUrl) {
                 business.whatsappLink +
                 "?text=" +
                 encodeURIComponent(
-                    `OlÃ¡ ${business.businessName}, encontrei seu negÃ³cio no BairroServices e gostaria de saber mais sobre seus produtos.`
+                    `OlÃ¡ ${business.businessName}, encontrei seu negãcio no BairroServices e gostaria de saber mais sobre seus produtos.`
                 );
 
             whatsappButton.hidden = false;

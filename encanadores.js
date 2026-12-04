@@ -106,9 +106,9 @@ function displayEncanadores(list) {
 
         reviewText.textContent = totalReviews > 0
             ? `${averageRating.toFixed(1)} (${totalReviews} ${
-                totalReviews === 1 ? "avaliaÃ§Ã£o" : "avaliaÃ§Ãµes"
+                totalReviews === 1 ? "avaliação" : "avaliaçãos"
               })`
-            : "Ainda sem avaliaÃ§Ãµes";
+            : "Ainda sem avaliaçãos";
 
         review.append(stars, reviewText);
 

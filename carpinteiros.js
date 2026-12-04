@@ -34,8 +34,8 @@ async function loadCarpinteiros() {
         console.error("Erro:", error);
 
         container.innerHTML = `
-            <p>NÃ£o foi possÃ­vel carregar os carpinteiros.
-            Verifique se o servidor estÃ¡ funcionando.</p>
+            <p>Não foi possível carregar os carpinteiros.
+            Verifique se o servidor estã¡ funcionando.</p>
         `;
     }
 }
@@ -47,7 +47,7 @@ function displayCarpinteiros(list) {
 
     if (list.length === 0) {
         container.innerHTML = `
-            <p>Nenhum carpinteiro encontrado nesta regiÃ£o.</p>
+            <p>Nenhum carpinteiro encontrado nesta região.</p>
         `;
         return;
     }
@@ -106,9 +106,9 @@ function displayCarpinteiros(list) {
 
         reviewText.textContent = totalReviews > 0
             ? `${averageRating.toFixed(1)} (${totalReviews} ${
-                totalReviews === 1 ? "avaliaÃ§Ã£o" : "avaliaÃ§Ãµes"
+                totalReviews === 1 ? "avaliação" : "avaliações"
               })`
-            : "Ainda sem avaliaÃ§Ãµes";
+            : "Ainda sem aavaliações";
 
         review.append(stars, reviewText);
 
