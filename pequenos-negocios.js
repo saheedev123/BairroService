@@ -1,6 +1,6 @@
-
+﻿
 const BACKEND_URL =
-    `${window.location.protocol}//${window.location.hostname}:3000`;
+    "https://bairroservices-backend.onrender.com";
 
 const container = document.getElementById("businessContainer");
 const searchInput = document.getElementById("businessSearch");
@@ -12,10 +12,10 @@ const DEFAULT_BUSINESS_CATEGORIES = {
     food: "Comidas e lanches",
     bakery: "Bolos e padarias",
     clothing: "Roupas e moda",
-    joias: "Joias e acessórios",
-    beauty: "Beleza e cosméticos",
-    electronics: "Eletrônicos",
-    other: "Outros negócios"
+    joias: "Joias e acessÃ³rios",
+    beauty: "Beleza e cosmÃ©ticos",
+    electronics: "EletrÃ´nicos",
+    other: "Outros negÃ³cios"
 };
 
 
@@ -35,7 +35,7 @@ function getBusinessCategory(value) {
 
     return DEFAULT_BUSINESS_CATEGORIES[normalized] ||
         value ||
-        "Pequeno negócio";
+        "Pequeno negÃ³cio";
 }
 
 
@@ -43,7 +43,7 @@ function getBusinessCategory(value) {
 async function loadBusinesses() {
 
     try {
-        container.innerHTML = "<p>Carregando pequenos negócios...</p>";
+        container.innerHTML = "<p>Carregando pequenos negÃ³cios...</p>";
 
         const response = await fetch(
             `${BACKEND_URL}/api/businesses`
@@ -53,7 +53,7 @@ async function loadBusinesses() {
 
         if (!response.ok) {
             throw new Error(
-                data.message || "Não foi possível carregar os negócios."
+                data.message || "NÃ£o foi possÃ­vel carregar os negÃ³cios."
             );
         }
 
@@ -67,13 +67,13 @@ async function loadBusinesses() {
 
         container.innerHTML = `
             <p>
-                Não foi possível carregar os pequenos negócios.
-                Verifique se o servidor está funcionando.
+                NÃ£o foi possÃ­vel carregar os pequenos negÃ³cios.
+                Verifique se o servidor estÃ¡ funcionando.
             </p>
         `;
 
         document.getElementById("businessTotal").textContent =
-            "Não foi possível carregar os negócios.";
+            "NÃ£o foi possÃ­vel carregar os negÃ³cios.";
     }
 }
 
@@ -85,14 +85,14 @@ function displayBusinesses(list) {
 
     document.getElementById("businessTotal").textContent =
         list.length === 1
-            ? "1 negócio encontrado"
-            : `${list.length} negócios encontrados`;
+            ? "1 negÃ³cio encontrado"
+            : `${list.length} negÃ³cios encontrados`;
 
     if (list.length === 0) {
 
         container.innerHTML = `
             <div class="business-empty">
-                <h3>Nenhum negócio encontrado</h3>
+                <h3>Nenhum negÃ³cio encontrado</h3>
                 <p>
                     Tente pesquisar outro nome, bairro ou categoria.
                 </p>
@@ -123,7 +123,7 @@ function displayBusinesses(list) {
 
                 const placeholder = document.createElement("div");
                 placeholder.className = "business-image-placeholder";
-                placeholder.textContent = "Foto não disponível";
+                placeholder.textContent = "Foto nÃ£o disponÃ­vel";
 
                 imageArea.appendChild(placeholder);
             };
@@ -144,7 +144,7 @@ function displayBusinesses(list) {
         info.className = "business-card-info";
 
         const name = document.createElement("h3");
-        name.textContent = business.businessName || "Pequeno negócio";
+        name.textContent = business.businessName || "Pequeno negÃ³cio";
 
 const businessLogo = document.createElement("img");
 
@@ -170,12 +170,12 @@ if (business.logoUrl) {
         const neighborhood = document.createElement("p");
         neighborhood.className = "business-neighborhood";
         neighborhood.textContent =
-            `📍 ${business.neighborhood || "Localização não informada"}`;
+            `ðŸ“ ${business.neighborhood || "LocalizaÃ§Ã£o nÃ£o informada"}`;
 
         const description = document.createElement("p");
         description.className = "business-description";
         description.textContent =
-            business.businessDescription || "Conheça nossos produtos.";
+            business.businessDescription || "ConheÃ§a nossos produtos.";
 
         const productCount = document.createElement("p");
         productCount.className = "business-product-count";
@@ -183,8 +183,8 @@ if (business.logoUrl) {
         const count = Number(business.productCount) || 0;
 
         productCount.textContent = count === 1
-            ? "1 produto disponível"
-            : `${count} produtos disponíveis`;
+            ? "1 produto disponÃ­vel"
+            : `${count} produtos disponÃ­veis`;
 
         const profileLink = document.createElement("a");
 
@@ -192,7 +192,7 @@ if (business.logoUrl) {
         profileLink.href =
             `business-profile.html?id=${encodeURIComponent(business.id)}`;
 
-        profileLink.textContent = "Ver negócio";
+        profileLink.textContent = "Ver negÃ³cio";
 
         info.append(
             name,

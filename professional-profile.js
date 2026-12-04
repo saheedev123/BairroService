@@ -1,5 +1,5 @@
-
-const BACKEND_URL = `${window.location.protocol}//${window.location.hostname}:3000`;
+﻿
+const BACKEND_URL = "https://bairroservices-backend.onrender.com";
 const DEFAULT_PHOTO = "images/default-profile.png";
 
 const params = new URLSearchParams(window.location.search);
@@ -19,7 +19,7 @@ const professionNames = {
     plumber: "Encanador",
     carpenter: "Carpinteiro",
     cleaning: "Limpeza",
-    "home-repairs": "Reparos domésticos"
+    "home-repairs": "Reparos domÃ©sticos"
 };
 
 
@@ -27,8 +27,8 @@ const professionNames = {
 function makeStars(rating) {
     const roundedRating = Math.round(Number(rating) || 0);
 
-    return "★".repeat(roundedRating) +
-           "☆".repeat(5 - roundedRating);
+    return "â˜…".repeat(roundedRating) +
+           "â˜†".repeat(5 - roundedRating);
 }
 
 
@@ -42,7 +42,7 @@ function setSelectedRating(rating) {
         const value = Number(button.dataset.rating);
         const active = value <= rating;
 
-        button.textContent = active ? "★" : "☆";
+        button.textContent = active ? "â˜…" : "â˜†";
         button.classList.toggle("selected", active);
         button.setAttribute("aria-pressed", String(value === rating));
     });
@@ -61,7 +61,7 @@ document.querySelectorAll(".rating-choice").forEach(button => {
 async function loadProfessionalProfile() {
     try {
         if (!professionalId) {
-            throw new Error("Perfil profissional não encontrado.");
+            throw new Error("Perfil profissional nÃ£o encontrado.");
         }
 
         const response = await fetch(
@@ -69,7 +69,7 @@ async function loadProfessionalProfile() {
         );
 
         if (!response.ok) {
-            throw new Error("Não foi possível carregar os profissionais.");
+            throw new Error("NÃ£o foi possÃ­vel carregar os profissionais.");
         }
 
         const data = await response.json();
@@ -79,7 +79,7 @@ async function loadProfessionalProfile() {
         );
 
         if (!professional) {
-            throw new Error("Este profissional não foi encontrado.");
+            throw new Error("Este profissional nÃ£o foi encontrado.");
         }
 
         const profileImage = document.getElementById("profileImage");
@@ -109,16 +109,16 @@ async function loadProfessionalProfile() {
 
         document.getElementById("profileNeighborhood").textContent =
             professional.neighborhood
-                ? `📍 ${professional.neighborhood}`
-                : "Localização não informada";
+                ? `ðŸ“ ${professional.neighborhood}`
+                : "LocalizaÃ§Ã£o nÃ£o informada";
 
         document.getElementById("profileDescription").textContent =
             professional.serviceDescription ||
-            "Descrição ainda não adicionada.";
+            "DescriÃ§Ã£o ainda nÃ£o adicionada.";
 
         document.getElementById("profileExperience").textContent =
             professional.experience ||
-            "Experiência ainda não informada.";
+            "ExperiÃªncia ainda nÃ£o informada.";
 
         const whatsappButton = document.getElementById("whatsappButton");
 
@@ -127,7 +127,7 @@ async function loadProfessionalProfile() {
                 professional.whatsappLink +
                 "?text=" +
                 encodeURIComponent(
-                    `Olá ${professional.fullname}, encontrei seu perfil no BairroServices e gostaria de saber mais sobre seus serviços.`
+                    `OlÃ¡ ${professional.fullname}, encontrei seu perfil no BairroServices e gostaria de saber mais sobre seus serviÃ§os.`
                 );
         } else {
             whatsappButton.hidden = true;
@@ -165,30 +165,30 @@ async function loadPublicReviews() {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.message || "Não foi possível carregar as avaliações.");
+            throw new Error(data.message || "NÃ£o foi possÃ­vel carregar as avaliaÃ§Ãµes.");
         }
 
         const averageRating = data.averageRating;
         const totalReviews = data.total || 0;
 
         document.getElementById("averageRating").textContent =
-            totalReviews > 0 ? Number(averageRating).toFixed(1) : "—";
+            totalReviews > 0 ? Number(averageRating).toFixed(1) : "â€”";
 
         document.getElementById("averageStars").textContent =
-            totalReviews > 0 ? makeStars(averageRating) : "☆☆☆☆☆";
+            totalReviews > 0 ? makeStars(averageRating) : "â˜†â˜†â˜†â˜†â˜†";
 
         document.getElementById("reviewCount").textContent =
             totalReviews === 1
-                ? "1 avaliação"
-                : `${totalReviews} avaliações`;
+                ? "1 avaliaÃ§Ã£o"
+                : `${totalReviews} avaliaÃ§Ãµes`;
 
         reviewsList.innerHTML = "";
 
         if (totalReviews === 0) {
             reviewsList.innerHTML = `
                 <p class="no-reviews">
-                    Este profissional ainda não recebeu avaliações.
-                    Seja o primeiro a compartilhar sua experiência!
+                    Este profissional ainda nÃ£o recebeu avaliaÃ§Ãµes.
+                    Seja o primeiro a compartilhar sua experiÃªncia!
                 </p>
             `;
             return;
@@ -239,7 +239,7 @@ async function loadPublicReviews() {
 
         reviewsList.innerHTML = `
             <p class="review-error">
-                Não foi possível carregar as avaliações.
+                NÃ£o foi possÃ­vel carregar as avaliaÃ§Ãµes.
                 Tente novamente mais tarde.
             </p>
         `;
@@ -289,7 +289,7 @@ async function setupReviewForm() {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.message || "Não foi possível verificar sua avaliação.");
+            throw new Error(data.message || "NÃ£o foi possÃ­vel verificar sua avaliaÃ§Ã£o.");
         }
 
         const existingReview = (data.reviews || []).find(
@@ -305,17 +305,17 @@ async function setupReviewForm() {
                 existingReview.comment || "";
 
             document.getElementById("reviewFormHint").textContent =
-                "Você já avaliou este profissional. Você pode atualizar sua avaliação.";
+                "VocÃª jÃ¡ avaliou este profissional. VocÃª pode atualizar sua avaliaÃ§Ã£o.";
 
             document.getElementById("submitReviewButton").textContent =
-                "Atualizar avaliação";
+                "Atualizar avaliaÃ§Ã£o";
         }
 
     } catch (error) {
         console.error("Existing review error:", error);
 
         document.getElementById("reviewFormMessage").textContent =
-            "Não foi possível verificar sua avaliação anterior. Você ainda pode tentar enviar uma avaliação.";
+            "NÃ£o foi possÃ­vel verificar sua avaliaÃ§Ã£o anterior. VocÃª ainda pode tentar enviar uma avaliaÃ§Ã£o.";
     }
 }
 
@@ -340,7 +340,7 @@ document.getElementById("reviewForm").addEventListener(
 
         if (comment.length < 10 || comment.length > 1000) {
             message.textContent =
-                "Sua avaliação deve ter entre 10 e 1000 caracteres.";
+                "Sua avaliaÃ§Ã£o deve ter entre 10 e 1000 caracteres.";
             message.className = "review-form-message error";
             return;
         }
@@ -370,7 +370,7 @@ document.getElementById("reviewForm").addEventListener(
 
             if (!response.ok) {
                 throw new Error(
-                    data.message || "Não foi possível enviar sua avaliação."
+                    data.message || "NÃ£o foi possÃ­vel enviar sua avaliaÃ§Ã£o."
                 );
             }
 
@@ -380,9 +380,9 @@ document.getElementById("reviewForm").addEventListener(
             hasExistingReview = true;
 
             document.getElementById("reviewFormHint").textContent =
-                "Sua avaliação foi salva. Você pode atualizá-la quando quiser.";
+                "Sua avaliaÃ§Ã£o foi salva. VocÃª pode atualizÃ¡-la quando quiser.";
 
-            submitButton.textContent = "Atualizar avaliação";
+            submitButton.textContent = "Atualizar avaliaÃ§Ã£o";
 
             // Refresh average rating and public comments
             await loadPublicReviews();
@@ -397,8 +397,8 @@ document.getElementById("reviewForm").addEventListener(
             submitButton.disabled = false;
 
             submitButton.textContent = hasExistingReview
-                ? "Atualizar avaliação"
-                : "Enviar avaliação";
+                ? "Atualizar avaliaÃ§Ã£o"
+                : "Enviar avaliaÃ§Ã£o";
         }
     }
 );

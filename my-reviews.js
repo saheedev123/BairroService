@@ -1,6 +1,6 @@
-
+﻿
 const BACKEND_URL =
-    `${window.location.protocol}//${window.location.hostname}:3000`;
+    "https://bairroservices-backend.onrender.com";
 
 const token = sessionStorage.getItem("bairroToken");
 
@@ -14,13 +14,13 @@ const professionNames = {
     plumber: "Encanador",
     carpenter: "Carpinteiro",
     cleaning: "Limpeza",
-    "home-repairs": "Reparos domésticos"
+    "home-repairs": "Reparos domÃ©sticos"
 };
 
 function formatStars(rating) {
     const value = Number(rating) || 0;
 
-    return "★".repeat(value) + "☆".repeat(5 - value);
+    return "â˜…".repeat(value) + "â˜†".repeat(5 - value);
 }
 
 function formatDate(dateValue) {
@@ -62,7 +62,7 @@ function createReviewCard(review) {
     neighborhood.className = "my-review-neighborhood";
 
     neighborhood.textContent = review.neighborhood
-        ? `📍 ${review.neighborhood}`
+        ? `ðŸ“ ${review.neighborhood}`
         : "";
 
     header.append(professionalInfo, neighborhood);
@@ -93,7 +93,7 @@ function createReviewCard(review) {
         review.updatedAt !== review.createdAt;
 
     date.textContent = wasUpdated
-        ? `Última atualização: ${formatDate(review.updatedAt)}`
+        ? `Ãšltima atualizaÃ§Ã£o: ${formatDate(review.updatedAt)}`
         : `Enviada em: ${formatDate(review.createdAt)}`;
 
     // Action buttons
@@ -103,12 +103,12 @@ function createReviewCard(review) {
     const editButton = document.createElement("button");
     editButton.type = "button";
     editButton.className = "edit-review-button";
-    editButton.textContent = "Editar avaliação";
+    editButton.textContent = "Editar avaliaÃ§Ã£o";
 
     const deleteButton = document.createElement("button");
     deleteButton.type = "button";
     deleteButton.className = "delete-review-button";
-    deleteButton.textContent = "Excluir avaliação";
+    deleteButton.textContent = "Excluir avaliaÃ§Ã£o";
 
     editButton.addEventListener("click", () => {
         showEditForm(card, review);
@@ -154,7 +154,7 @@ function showEditForm(card, review) {
     form.className = "my-review-edit-form";
 
     const heading = document.createElement("h3");
-    heading.textContent = "Atualizar sua avaliação";
+    heading.textContent = "Atualizar sua avaliaÃ§Ã£o";
 
     const label = document.createElement("label");
     label.textContent = "Sua nova nota";
@@ -169,7 +169,7 @@ function showEditForm(card, review) {
             const value = Number(button.dataset.rating);
             const active = value <= newRating;
 
-            button.textContent = active ? "★" : "☆";
+            button.textContent = active ? "â˜…" : "â˜†";
             button.classList.toggle("selected", active);
             button.setAttribute(
                 "aria-pressed",
@@ -183,7 +183,7 @@ function showEditForm(card, review) {
 
         starButton.type = "button";
         starButton.dataset.rating = i;
-        starButton.textContent = "☆";
+        starButton.textContent = "â˜†";
         starButton.setAttribute("aria-label", `${i} estrelas`);
 
         starButton.addEventListener("click", () => {
@@ -197,7 +197,7 @@ function showEditForm(card, review) {
     updateStars();
 
     const commentLabel = document.createElement("label");
-    commentLabel.textContent = "Seu comentário";
+    commentLabel.textContent = "Seu comentÃ¡rio";
 
     const textarea = document.createElement("textarea");
     textarea.value = review.comment || "";
@@ -216,7 +216,7 @@ function showEditForm(card, review) {
     const saveButton = document.createElement("button");
     saveButton.type = "submit";
     saveButton.className = "edit-review-save";
-    saveButton.textContent = "Salvar alterações";
+    saveButton.textContent = "Salvar alteraÃ§Ãµes";
 
     const cancelButton = document.createElement("button");
     cancelButton.type = "button";
@@ -253,7 +253,7 @@ function showEditForm(card, review) {
 
         if (newComment.length < 10 || newComment.length > 1000) {
             message.textContent =
-                "O comentário deve ter entre 10 e 1000 caracteres.";
+                "O comentÃ¡rio deve ter entre 10 e 1000 caracteres.";
             return;
         }
 
@@ -281,7 +281,7 @@ function showEditForm(card, review) {
 
             if (!response.ok) {
                 throw new Error(
-                    data.message || "Não foi possível atualizar a avaliação."
+                    data.message || "NÃ£o foi possÃ­vel atualizar a avaliaÃ§Ã£o."
                 );
             }
 
@@ -290,7 +290,7 @@ function showEditForm(card, review) {
         } catch (error) {
             message.textContent = error.message;
             saveButton.disabled = false;
-            saveButton.textContent = "Salvar alterações";
+            saveButton.textContent = "Salvar alteraÃ§Ãµes";
         }
     });
 }
@@ -300,7 +300,7 @@ function showEditForm(card, review) {
 async function deleteReview(reviewId, button) {
 
     const confirmed = window.confirm(
-        "Tem certeza de que deseja excluir esta avaliação?"
+        "Tem certeza de que deseja excluir esta avaliaÃ§Ã£o?"
     );
 
     if (!confirmed) return;
@@ -323,7 +323,7 @@ async function deleteReview(reviewId, button) {
 
         if (!response.ok) {
             throw new Error(
-                data.message || "Não foi possível excluir a avaliação."
+                data.message || "NÃ£o foi possÃ­vel excluir a avaliaÃ§Ã£o."
             );
         }
 
@@ -333,7 +333,7 @@ async function deleteReview(reviewId, button) {
         alert(error.message);
 
         button.disabled = false;
-        button.textContent = "Excluir avaliação";
+        button.textContent = "Excluir avaliaÃ§Ã£o";
     }
 }
 
@@ -347,7 +347,7 @@ async function loadMyReviews() {
     }
 
     reviewsStatus.hidden = false;
-    reviewsStatus.textContent = "Carregando suas avaliações...";
+    reviewsStatus.textContent = "Carregando suas avaliaÃ§Ãµes...";
 
     reviewsError.hidden = true;
     emptyReviews.hidden = true;
@@ -376,7 +376,7 @@ async function loadMyReviews() {
 
         if (!response.ok) {
             throw new Error(
-                data.message || "Não foi possível carregar suas avaliações."
+                data.message || "NÃ£o foi possÃ­vel carregar suas avaliaÃ§Ãµes."
             );
         }
 
@@ -424,7 +424,7 @@ if (!token || !savedUser) {
             reviewsError.hidden = false;
 
             reviewsError.textContent =
-                "Esta página está disponível somente para clientes.";
+                "Esta pÃ¡gina estÃ¡ disponÃ­vel somente para clientes.";
 
         } else {
             loadMyReviews();

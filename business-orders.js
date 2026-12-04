@@ -1,6 +1,6 @@
-
+﻿
 const BACKEND_URL =
-    `${window.location.protocol}//${window.location.hostname}:3000`;
+    "https://bairroservices-backend.onrender.com";
 
 const token = sessionStorage.getItem("bairroToken");
 const savedUser = sessionStorage.getItem("bairroUser");
@@ -14,14 +14,14 @@ const totalOrders = document.getElementById("totalOrders");
 
 // Check business owner login
 if (!token || !savedUser) {
-    alert("Faça login para acessar suas solicitações.");
+    alert("FaÃ§a login para acessar suas solicitaÃ§Ãµes.");
     window.location.href = "login.html";
 } else {
     try {
         const user = JSON.parse(savedUser);
 
         if (user.accountType !== "business") {
-            alert("Esta página é exclusiva para pequenos negócios.");
+            alert("Esta pÃ¡gina Ã© exclusiva para pequenos negÃ³cios.");
             window.location.href = "login.html";
         } else {
             loadBusinessOrders();
@@ -54,8 +54,8 @@ function displayOrders(orders) {
     if (orders.length === 0) {
         ordersContainer.innerHTML = `
             <div class="empty">
-                <h2>Nenhuma solicitação recebida ainda.</h2>
-                <p>Quando um cliente solicitar um produto, ele aparecerá aqui.</p>
+                <h2>Nenhuma solicitaÃ§Ã£o recebida ainda.</h2>
+                <p>Quando um cliente solicitar um produto, ele aparecerÃ¡ aqui.</p>
             </div>
         `;
         return;
@@ -75,7 +75,7 @@ function displayOrders(orders) {
             ["Telefone", order.customerPhone],
             ["Bairro", order.customerNeighborhood],
             ["Quantidade", order.quantity],
-            ["Preço unitário", formatPrice(order.productPrice)],
+            ["PreÃ§o unitÃ¡rio", formatPrice(order.productPrice)],
             ["Total estimado", formatPrice(order.totalPrice)],
             ["Mensagem", order.message || "Nenhuma mensagem"],
             ["Recebido em", formatDate(order.createdAt)]
@@ -97,7 +97,7 @@ const statusSelect = document.createElement("select");
 const availableStatuses = [
     "Pendente",
     "Aceito",
-    "Concluído",
+    "ConcluÃ­do",
     "Cancelado"
 ];
 
@@ -139,7 +139,7 @@ updateButton.addEventListener("click", async () => {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.message || "Não foi possível atualizar.");
+            throw new Error(data.message || "NÃ£o foi possÃ­vel atualizar.");
         }
 
         status.textContent = `Status: ${data.order.status}`;
@@ -165,7 +165,7 @@ const phone = String(order.customerPhone || "").replace(/\D/g, "");
 if (phone) {
     whatsappButton.href =
         `https://wa.me/${phone}?text=${encodeURIComponent(
-            `Olá ${order.customerName || ""}! Recebi sua solicitação pelo BairroServices referente ao produto ${order.productName || ""}. Gostaria de conversar com você.`
+            `OlÃ¡ ${order.customerName || ""}! Recebi sua solicitaÃ§Ã£o pelo BairroServices referente ao produto ${order.productName || ""}. Gostaria de conversar com vocÃª.`
         )}`;
 
     whatsappButton.style.display = "inline-block";
@@ -176,7 +176,7 @@ if (phone) {
     whatsappButton.style.textDecoration = "none";
     whatsappButton.style.marginTop = "12px";
 } else {
-    whatsappButton.textContent = "Telefone não disponível";
+    whatsappButton.textContent = "Telefone nÃ£o disponÃ­vel";
     whatsappButton.style.color = "#777";
 }
 
@@ -209,7 +209,7 @@ async function loadBusinessOrders() {
 
         if (!response.ok) {
             throw new Error(
-                data.message || "Não foi possível carregar as solicitações."
+                data.message || "NÃ£o foi possÃ­vel carregar as solicitaÃ§Ãµes."
             );
         }
 

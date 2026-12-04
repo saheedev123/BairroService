@@ -1,6 +1,6 @@
-
+﻿
 const BACKEND_URL =
-    `${window.location.protocol}//${window.location.hostname}:3000`;
+    "https://bairroservices-backend.onrender.com";
 
 const token = sessionStorage.getItem("bairroToken");
 
@@ -32,10 +32,10 @@ function displayOrders(orders) {
     if (!orders.length) {
         ordersContainer.innerHTML = `
             <div class="orders-empty">
-                <h3>Você ainda não fez nenhuma solicitação.</h3>
-                <p>Explore os pequenos negócios e encontre produtos!</p>
+                <h3>VocÃª ainda nÃ£o fez nenhuma solicitaÃ§Ã£o.</h3>
+                <p>Explore os pequenos negÃ³cios e encontre produtos!</p>
                 <a href="pequenos-negocios.html">
-                    Explorar negócios
+                    Explorar negÃ³cios
                 </a>
             </div>
         `;
@@ -54,13 +54,13 @@ function displayOrders(orders) {
         details.className = "order-details";
 
         const business = document.createElement("p");
-        business.textContent = `Negócio: ${order.businessName}`;
+        business.textContent = `NegÃ³cio: ${order.businessName}`;
 
         const quantity = document.createElement("p");
         quantity.textContent = `Quantidade: ${order.quantity}`;
 
         const price = document.createElement("p");
-        price.textContent = `Preço unitário: ${formatPrice(order.productPrice)}`;
+        price.textContent = `PreÃ§o unitÃ¡rio: ${formatPrice(order.productPrice)}`;
 
         const total = document.createElement("p");
         total.textContent = `Total estimado: ${formatPrice(order.totalPrice)}`;
@@ -78,7 +78,7 @@ status.textContent = `Status: ${currentStatus}`;
 
 if (currentStatus === "Aceito") {
     status.style.color = "#26734d";
-} else if (currentStatus === "Concluído") {
+} else if (currentStatus === "ConcluÃ­do") {
     status.style.color = "#16803c";
 } else if (currentStatus === "Cancelado") {
     status.style.color = "#dc2626";
@@ -113,7 +113,7 @@ if (currentStatus === "Aceito") {
 async function loadOrders() {
 
     if (!token) {
-        alert("Faça login para visualizar suas solicitações.");
+        alert("FaÃ§a login para visualizar suas solicitaÃ§Ãµes.");
         window.location.href = "login.html";
         return;
     }
@@ -133,7 +133,7 @@ async function loadOrders() {
 
         if (!response.ok) {
             throw new Error(
-                data.message || "Não foi possível carregar suas solicitações."
+                data.message || "NÃ£o foi possÃ­vel carregar suas solicitaÃ§Ãµes."
             );
         }
 

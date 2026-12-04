@@ -1,10 +1,10 @@
-
+﻿
 const container = document.getElementById("limpezaContainer");
 
 let profissionaisLimpeza = [];
 
 const BACKEND_URL =
-    `${window.location.protocol}//${window.location.hostname}:3000`;
+    "https://bairroservices-backend.onrender.com";
 
 const DEFAULT_PHOTO = "images/default-profile.png";
 
@@ -19,7 +19,7 @@ async function loadProfissionaisLimpeza() {
         );
 
         if (!response.ok) {
-            throw new Error("Não foi possível carregar os profissionais.");
+            throw new Error("NÃ£o foi possÃ­vel carregar os profissionais.");
         }
 
         const data = await response.json();
@@ -34,8 +34,8 @@ async function loadProfissionaisLimpeza() {
         console.error("Erro:", error);
 
         container.innerHTML = `
-            <p>Não foi possível carregar os profissionais de limpeza.
-            Verifique se o servidor está funcionando.</p>
+            <p>NÃ£o foi possÃ­vel carregar os profissionais de limpeza.
+            Verifique se o servidor estÃ¡ funcionando.</p>
         `;
     }
 }
@@ -47,7 +47,7 @@ function displayProfissionaisLimpeza(list) {
 
     if (list.length === 0) {
         container.innerHTML = `
-            <p>Nenhum profissional de limpeza encontrado nesta região.</p>
+            <p>Nenhum profissional de limpeza encontrado nesta regiÃ£o.</p>
         `;
         return;
     }
@@ -99,17 +99,17 @@ function displayProfissionaisLimpeza(list) {
             : 0;
 
         stars.textContent =
-            "★".repeat(filledStars) +
-            "☆".repeat(5 - filledStars);
+            "â˜…".repeat(filledStars) +
+            "â˜†".repeat(5 - filledStars);
 
         const reviewText = document.createElement("span");
         reviewText.className = "review-text";
 
         reviewText.textContent = totalReviews > 0
             ? `${averageRating.toFixed(1)} (${totalReviews} ${
-                totalReviews === 1 ? "avaliação" : "avaliações"
+                totalReviews === 1 ? "avaliaÃ§Ã£o" : "avaliaÃ§Ãµes"
               })`
-            : "Ainda sem avaliações";
+            : "Ainda sem avaliaÃ§Ãµes";
 
         review.append(stars, reviewText);
 
