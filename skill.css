@@ -2038,3 +2038,82 @@ font-family: sans-serif;
         margin-top: 35px;
     }
 }
+
+/* ABOUT US - REFINED DESIGN */
+
+.bs-about-hero {
+    min-height: 520px;
+    padding: 85px 8%;
+}
+
+/* Make the heading more balanced */
+.bs-about-content h2 {
+    font-size: clamp(58px, 6.5vw, 88px);
+    letter-spacing: -3px;
+    margin-bottom: 24px;
+}
+
+.bs-about-content h3 {
+    font-size: clamp(23px, 2.5vw, 32px);
+}
+
+/* Draw the large pale green circle */
+.bs-about-hero::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    width: 1000px;
+    height: 1000px;
+    border-radius: 50%;
+    background: #e5efe8;
+    right: -250px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+/* Use the pseudo-element instead of the original circle */
+.bs-about-circle {
+    display: none !important;
+}
+
+/* Keep the text above the circle */
+.bs-about-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+    .bs-about-hero::before {
+        width: 750px;
+        height: 750px;
+        right: -300px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .bs-about-hero {
+        min-height: 560px;
+        padding: 65px 7%;
+    }
+
+    .bs-about-content h2 {
+        font-size: 58px;
+        letter-spacing: -2px;
+    }
+
+    .bs-about-content h3 {
+        font-size: 25px;
+    }
+
+    .bs-about-hero::before {
+        width: 430px;
+        height: 430px;
+        right: -220px;
+        top: auto;
+        bottom: -170px;
+        transform: none;
+    }
+}
