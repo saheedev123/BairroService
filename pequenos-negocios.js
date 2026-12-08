@@ -1,6 +1,5 @@
 ﻿
-const BACKEND_URL =
-    "https://bairroservices-backend.onrender.com";
+const BACKEND_URL = "https://bairroservices-backend.onrender.com";
 
 const container = document.getElementById("businessContainer");
 const searchInput = document.getElementById("businessSearch");
@@ -15,7 +14,7 @@ const DEFAULT_BUSINESS_CATEGORIES = {
     joias: "Joias e acessórios",
     beauty: "Beleza e cosméticos",
     electronics: "Eletrônicos",
-    other: "Outros negócio"
+    other: "Outros negócios"
 };
 
 
@@ -41,19 +40,15 @@ function getBusinessCategory(value) {
 
 // Load public businesses from the backend
 async function loadBusinesses() {
-
     try {
         container.innerHTML = "<p>Carregando pequenos negócios...</p>";
 
-        const response = await fetch(
-            `${BACKEND_URL}/api/businesses`
-        );
-
+        const response = await fetch(`${BACKEND_URL}/api/businesses`);
         const data = await response.json();
 
         if (!response.ok) {
             throw new Error(
-                data.message || "não foi possível carregar o negócio."
+                data.message || "Não foi possível carregar os negócios."
             );
         }
 
@@ -62,34 +57,31 @@ async function loadBusinesses() {
         displayBusinesses(businesses);
 
     } catch (error) {
-
         console.error("Business directory error:", error);
 
         container.innerHTML = `
             <p>
-                não foi possível carregar o negócio.
-                Verifique se o servidor estã¡ funcionando.
+                Não foi possível carregar os negócios.
+                Verifique se o servidor está funcionando.
             </p>
         `;
 
         document.getElementById("businessTotal").textContent =
-            "não foi possível carregar o negócio..";
+            "Não foi possível carregar os negócios.";
     }
 }
 
 
 // Display business cards
 function displayBusinesses(list) {
-
     container.innerHTML = "";
 
     document.getElementById("businessTotal").textContent =
         list.length === 1
             ? "1 negócio encontrado"
-            : `${list.length} negócio encontrados`;
+            : `${list.length} negócios encontrados`;
 
     if (list.length === 0) {
-
         container.innerHTML = `
             <div class="business-empty">
                 <h3>Nenhum negócio encontrado</h3>
@@ -103,7 +95,6 @@ function displayBusinesses(list) {
     }
 
     list.forEach(business => {
-
         const card = document.createElement("article");
         card.className = "business-card";
 
@@ -112,18 +103,17 @@ function displayBusinesses(list) {
         imageArea.className = "business-card-image";
 
         if (business.coverImageUrl) {
-
             const image = document.createElement("img");
 
             image.src = `${BACKEND_URL}${business.coverImageUrl}`;
-            image.alt = `Produtos de ${business.businessName}`;
+            image.alt = `Produtos de ${business.businessName || "negócio"}`;
 
             image.onerror = function () {
                 this.style.display = "none";
 
                 const placeholder = document.createElement("div");
                 placeholder.className = "business-image-placeholder";
-                placeholder.textContent = "Foto não disponã­vel";
+                placeholder.textContent = "Foto não disponível";
 
                 imageArea.appendChild(placeholder);
             };
@@ -131,7 +121,6 @@ function displayBusinesses(list) {
             imageArea.appendChild(image);
 
         } else {
-
             const placeholder = document.createElement("div");
             placeholder.className = "business-image-placeholder";
             placeholder.textContent = "Produtos em breve";
@@ -143,58 +132,65 @@ function displayBusinesses(list) {
         const info = document.createElement("div");
         info.className = "business-card-info";
 
+        // Business logo
+        const businessLogo = document.createElement("img");
+        businessLogo.className = "business-card-logo";
+        businessLogo.alt = `Logo de ${business.businessName || "negócio"}`;
+
+        if (business.logoUrl) {
+            businessLogo.src = `${BACKEND_URL}${business.logoUrl}`;
+
+            businessLogo.onerror = function () {
+                this.remove();
+            };
+        } else {
+            businessLogo.hidden = true;
+        }
+
+        // Business name
         const name = document.createElement("h3");
         name.textContent = business.businessName || "Pequeno negócio";
 
-const businessLogo = document.createElement("img");
-
-businessLogo.className = "business-card-logo";
-businessLogo.alt = `Logo de ${business.businessName}`;
-
-if (business.logoUrl) {
-    businessLogo.src = `${BACKEND_URL}${business.logoUrl}`;
-
-    businessLogo.onerror = function () {
-        this.remove();
-    };
-} else {
-    businessLogo.hidden = true;
-}
-
-
+        // Category
         const category = document.createElement("p");
         category.className = "business-category";
         category.textContent =
             getBusinessCategory(business.businessCategory);
 
+        // Neighborhood
         const neighborhood = document.createElement("p");
         neighborhood.className = "business-neighborhood";
         neighborhood.textContent =
-            `ðŸ“ ${business.neighborhood || "Localização não informada"}`;
+            business.neighborhood || "Localização não informada";
 
+        // Description
         const description = document.createElement("p");
         description.className = "business-description";
         description.textContent =
             business.businessDescription || "Conheça nossos produtos.";
 
+        // Product count
         const productCount = document.createElement("p");
         productCount.className = "business-product-count";
 
         const count = Number(business.productCount) || 0;
 
         productCount.textContent = count === 1
-            ? "1 produto disponã­vel"
-            : `${count} produtos disponã­veis`;
+            ? "1 produto disponível"
+            : `${count} produtos disponíveis`;
 
+        // Public business profile link
         const profileLink = document.createElement("a");
 
         profileLink.className = "business-profile-button";
         profileLink.href =
             `business-profile.html?id=${encodeURIComponent(business.id)}`;
 
-        profileLink.textContent = "Ver  negócio";
+        profileLink.textContent = "Ver negócio";
 
+        // Add all elements to the card
         info.append(
+            businessLogo,
             name,
             category,
             neighborhood,
@@ -204,7 +200,6 @@ if (business.logoUrl) {
         );
 
         card.append(imageArea, info);
-
         container.appendChild(card);
     });
 }
@@ -212,18 +207,16 @@ if (business.logoUrl) {
 
 // Search by business name, neighborhood, description or category
 function searchBusinesses() {
-
-    const search = searchInput.value.trim().toLowerCase();
+    const search = normalizeCategory(searchInput.value);
     const selectedCategory = normalizeCategory(categoryFilter.value);
 
     const results = businesses.filter(business => {
-
-        const searchableText = [
+        const searchableText = normalizeCategory([
             business.businessName,
             business.neighborhood,
             business.businessDescription,
             getBusinessCategory(business.businessCategory)
-        ].join(" ").toLowerCase();
+        ].join(" "));
 
         const matchesSearch = searchableText.includes(search);
 
