@@ -1226,7 +1226,9 @@ button {
         padding: 15px;
     }
 
-    .business-search {
+    
+.business-search {
+    display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 10px;
@@ -1235,6 +1237,7 @@ button {
 
 .business-search input,
 .business-search select {
+    flex: 0 0 46px;
     width: 100%;
     height: 46px;
     min-height: 46px;
@@ -1245,18 +1248,20 @@ button {
 }
 
 .business-search button {
-    width: 80px;
-    max-width: 80%;
+    flex: 0 0 42px;
+    width: 180px;
+    max-width: 100%;
     height: 42px;
     min-height: 42px;
     align-self: center;
-    padding: 0 20px;
+    padding: 0 16px;
     margin-top: 0;
     font-size: 14px;
     font-weight: 600;
     border-radius: 8px;
     box-sizing: border-box;
 }
+
     .business-cover-container {
         height: 220px;
     }
