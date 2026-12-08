@@ -1245,8 +1245,8 @@ button {
 }
 
 .business-search button {
-    width: 180px;
-    max-width: 100%;
+    width: 80px;
+    max-width: 80%;
     height: 42px;
     min-height: 42px;
     align-self: center;
