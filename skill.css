@@ -2117,3 +2117,158 @@ font-family: sans-serif;
         transform: none;
     }
 }
+
+/* =====================================
+   BAIRROSERVICES - ADVERTISE YOUR PRODUCT
+===================================== */
+
+.bs-advertise-section {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    margin: 65px auto;
+    padding: 75px 8%;
+    width: 86%;
+    min-height: 320px;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: 24px;
+    background: #f3f7f4;
+    border: 1px solid #e5efe8;
+}
+
+.bs-advertise-content {
+    position: relative;
+    z-index: 2;
+    max-width: 590px;
+}
+
+.bs-advertise-label {
+    display: inline-block;
+    color: #26734d;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.bs-advertise-content h2 {
+    color: #173f32;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(36px, 4vw, 54px);
+    font-weight: 400;
+    line-height: 1.15;
+    margin: 0 0 20px;
+}
+
+.bs-advertise-content p {
+    color: #58645c;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 490px;
+    margin: 0 0 28px;
+}
+
+.bs-advertise-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 25px;
+    background: #26734d;
+    color: #ffffff;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.bs-advertise-button:hover {
+    background: #173f32;
+    transform: translateY(-2px);
+}
+
+.bs-advertise-button span {
+    font-size: 20px;
+}
+
+.bs-advertise-decoration {
+    position: relative;
+    z-index: 1;
+    width: 270px;
+    height: 270px;
+    min-width: 270px;
+    border-radius: 50%;
+    background: #e5efe8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    color: #173f32;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.bs-advertise-decoration strong {
+    color: #26734d;
+    font-size: 65px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+/* TABLET */
+@media (max-width: 850px) {
+    .bs-advertise-section {
+        padding: 55px 6%;
+        gap: 20px;
+    }
+
+    .bs-advertise-decoration {
+        width: 210px;
+        height: 210px;
+        min-width: 210px;
+        font-size: 11px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .bs-advertise-section {
+        flex-direction: column;
+        align-items: flex-start;
+        margin: 40px auto;
+        padding: 40px 25px;
+        width: 90%;
+        gap: 30px;
+        border-radius: 18px;
+    }
+
+    .bs-advertise-content h2 {
+        font-size: 37px;
+    }
+
+    .bs-advertise-content p {
+        font-size: 14px;
+    }
+
+    .bs-advertise-button {
+        padding: 14px 20px;
+        font-size: 14px;
+    }
+
+    .bs-advertise-decoration {
+        width: 180px;
+        height: 180px;
+        min-width: 180px;
+        align-self: center;
+        font-size: 10px;
+    }
+
+    .bs-advertise-decoration strong {
+        font-size: 50px;
+    }
+}
