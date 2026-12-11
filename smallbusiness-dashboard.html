@@ -131,6 +131,45 @@
             margin-top: 8px;
         }
 
+/* PRODUCT PROMOTION */
+.promotion-box {
+    margin-top: 15px;
+    padding: 12px;
+    background: #f3f7f4;
+    border: 1px solid #dce9df;
+    border-radius: 8px;
+}
+
+.promotion-box h4 {
+    color: #173f32;
+    margin-bottom: 8px;
+}
+
+.promotion-box p {
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.promotion-box select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd8ce;
+    border-radius: 6px;
+    background: white;
+}
+
+.promote-button {
+    width: 100%;
+    background: #173f32;
+    margin-top: 10px;
+}
+
+.promote-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
         .delete-button {
             background: #b83232;
             width: 100%;
@@ -864,6 +903,85 @@ editButton.addEventListener("click", () => {
     showProductEditForm(card, product);
 });
 
+// Product promotion controls
+const promotionBox = document.createElement("div");
+promotionBox.className = "promotion-box";
+
+const promotionTitle = document.createElement("h4");
+promotionTitle.textContent = "Promova seu produto";
+
+const promotionDescription = document.createElement("p");
+promotionDescription.textContent =
+   "Destaque seu produto para alcançar mais clientes.";
+
+const durationSelect = document.createElement("select");
+
+durationSelect.innerHTML = `
+   <option value="7">7 dias — R$ 19,90</option>
+<option value="15">15 dias — R$ 39,90</option>
+<option value="30">30 dias — R$ 78,90</option>
+`;
+
+const promoteButton = document.createElement("button");
+promoteButton.type = "button";
+promoteButton.className = "promote-button";
+promoteButton.textContent = "Promover produto";
+
+promoteButton.addEventListener("click", async () => {
+    const durationDays = Number(durationSelect.value);
+
+    const confirmed = confirm(
+        `Deseja promover "${product.name}" por ${durationDays} dias?`
+    );
+
+    if (!confirmed) return;
+
+    promoteButton.disabled = true;
+    promoteButton.textContent = "Preparando pagamento...";
+
+    try {
+        const response = await fetch(
+            `${BACKEND_URL}/api/business/promotions`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    productId: product.id,
+                    durationDays
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.checkoutUrl) {
+            throw new Error(
+                data.message || "Não foi possível criar o pagamento."
+            );
+        }
+
+        window.location.href = data.checkoutUrl;
+
+    } catch (error) {
+        console.error("Promotion checkout error:", error);
+
+        alert(error.message || "Erro ao iniciar o pagamento.");
+
+        promoteButton.disabled = false;
+        promoteButton.textContent = "Promover produto";
+    }
+});
+
+promotionBox.append(
+    promotionTitle,
+    promotionDescription,
+    durationSelect,
+    promoteButton
+);
+
             // Delete product button
             const deleteButton = document.createElement("button");
 
@@ -875,17 +993,19 @@ editButton.addEventListener("click", () => {
                 deleteProduct(product.id, deleteButton);
             });
 
-          info.append(
+      
+info.append(
     name,
     category,
     price,
     description,
     editButton,
-    deleteButton
+    deleteButton,
+    promotionBox
+);
 
-            );
+card.append(image, info);
 
-            card.append(image, info);
 
             productList.appendChild(card);
         });
