@@ -105,7 +105,9 @@ function displayBusinesses(list) {
         if (business.coverImageUrl) {
             const image = document.createElement("img");
 
-            image.src = `${BACKEND_URL}${business.coverImageUrl}`;
+           image.src = business.coverImageUrl.startsWith("http")
+    ? business.coverImageUrl
+    : `${BACKEND_URL}${business.coverImageUrl}`;
             image.alt = `Produtos de ${business.businessName || "negócio"}`;
 
             image.onerror = function () {
@@ -137,9 +139,10 @@ function displayBusinesses(list) {
         businessLogo.className = "business-card-logo";
         businessLogo.alt = `Logo de ${business.businessName || "negócio"}`;
 
-        if (business.logoUrl) {
-            businessLogo.src = `${BACKEND_URL}${business.logoUrl}`;
-
+       if (business.logoUrl) {
+    businessLogo.src = business.logoUrl.startsWith("http")
+        ? business.logoUrl
+        : `${BACKEND_URL}${business.logoUrl}`;
             businessLogo.onerror = function () {
                 this.remove();
             };

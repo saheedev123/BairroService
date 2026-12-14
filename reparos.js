@@ -63,10 +63,11 @@ function displayProfissionaisReparos(list) {
         const photo = document.createElement("img");
 
         photo.className = "professional-photo";
-
-        photo.src = person.photoUrl
-            ? `${BACKEND_URL}${person.photoUrl}`
-            : DEFAULT_PHOTO;
+photo.src = person.photoUrl
+    ? (person.photoUrl.startsWith("http")
+        ? person.photoUrl
+        : `${BACKEND_URL}${person.photoUrl}`)
+    : DEFAULT_PHOTO;
 
         photo.alt = `Foto de ${person.fullname || "Profissional"}`;
 

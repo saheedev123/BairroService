@@ -386,9 +386,11 @@ try {
         document.getElementById("serviceDescription").value =
             user.serviceDescription || "";
 
-      if (user.photoUrl) {
+  if (user.photoUrl) {
     document.getElementById("profilePreview").src =
-        "https://bairroservices-backend.onrender.com" + user.photoUrl;
+        user.photoUrl.startsWith("http")
+            ? user.photoUrl
+            : "https://bairroservices-backend.onrender.com" + user.photoUrl;
 }
         // Show dashboard only after successful authentication
         document.querySelector(".dashboard").style.display = "block";

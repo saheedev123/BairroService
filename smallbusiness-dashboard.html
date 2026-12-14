@@ -581,7 +581,9 @@ const brandingMessage =
 function displayBrandingImage(image, placeholder, imageUrl) {
 
     if (imageUrl) {
-        image.src = `${BACKEND_URL}${imageUrl}`;
+      image.src = imageUrl.startsWith("http")
+    ? imageUrl
+    : `${BACKEND_URL}${imageUrl}`;
         image.hidden = false;
         placeholder.hidden = true;
     } else {
@@ -857,9 +859,11 @@ loadBusinessBranding();
             // Product image
             const image = document.createElement("img");
 
-            image.src = product.imageUrl
-                ? `${BACKEND_URL}${product.imageUrl}`
-                : "";
+          image.src = product.imageUrl
+    ? (product.imageUrl.startsWith("http")
+        ? product.imageUrl
+        : `${BACKEND_URL}${product.imageUrl}`)
+    : "";
 
             image.alt = product.name || "Produto";
 

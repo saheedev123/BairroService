@@ -83,7 +83,11 @@ function displayBusinessProducts(products, whatsappLink, businessName) {
 
             const image = document.createElement("img");
 
-            image.src = `${BACKEND_URL}${product.imageUrl}`;
+            image.src = product.imageUrl
+    ? (product.imageUrl.startsWith("http")
+        ? product.imageUrl
+        : `${BACKEND_URL}${product.imageUrl}`)
+    : "";
             image.alt = product.name || "Produto";
 
             image.onerror = function () {
@@ -381,8 +385,12 @@ currentBusinessName = business.businessName || "o  negócio";
 const businessLogo = document.getElementById("publicBusinessLogo");
 
 if (business.logoUrl) {
-    businessLogo.src = `${BACKEND_URL}${business.logoUrl}`;
+    businessLogo.src = business.logoUrl.startsWith("http")
+        ? business.logoUrl
+        : `${BACKEND_URL}${business.logoUrl}`;
+
     businessLogo.hidden = false;
+
 
     businessLogo.onerror = function () {
         this.onerror = null;
@@ -419,7 +427,9 @@ if (business.logoUrl) {
 
         if (business.coverImageUrl) {
 
-            cover.src = `${BACKEND_URL}${business.coverImageUrl}`;
+            cover.src = business.coverImageUrl.startsWith("http")
+    ? business.coverImageUrl
+    : `${BACKEND_URL}${business.coverImageUrl}`;
 
             cover.onload = function () {
                 cover.hidden = false;
