@@ -578,12 +578,16 @@ const brandingMessage =
 
 
 // Display a saved image or hide its placeholder
-function displayBrandingImage(image, placeholder, imageUrl) {
+// Display a saved image or hide its placeholder
 
+function displayBrandingImage(image, placeholder, imageUrl) {
     if (imageUrl) {
-      image.src = imageUrl.startsWith("http")
-    ? imageUrl
-    : `${BACKEND_URL}${imageUrl}`;
+        const cleanUrl = imageUrl.trim();
+
+        image.src = /^https?:\/\//i.test(cleanUrl)
+            ? cleanUrl
+            : `${BACKEND_URL}/${cleanUrl.replace(/^\/+/, "")}`;
+
         image.hidden = false;
         placeholder.hidden = true;
     } else {
