@@ -394,31 +394,45 @@
 
 </section>
 
+<!-- FEATURED PRODUCTS -->
+<section class="bs-featured-section" id="featuredProductsSection">
+
+    <div class="bs-featured-header">
+        <span class="bs-featured-label">DESTAQUES DO BAIRRO</span>
+        <h2>Produtos em destaque</h2>
+        <p>Conheça produtos promovidos por pequenos negócios da sua região.</p>
+    </div>
+
+    <div class="bs-featured-grid" id="featuredProductsGrid">
+        <p class="bs-featured-loading">Carregando produtos em destaque...</p>
+    </div>
+
+</section>
 <!-- ADVERTISE YOUR PRODUCT -->
 <section class="bs-advertise-section">
 
     <div class="bs-advertise-content">
 
-        <span class="bs-advertise-label">PARA EMPREENDEDORES</span>
+        <span class="bs-advertise-label">PARA PEQUENOS NEGÓCIOS</span>
 
-        <h2>Seu produto merece ser visto.</h2>
+        <h2>Seu produto merece estar em destaque.</h2>
 
         <p>
-            Alcance mais clientes no seu bairro.
-            Divulgue seus produtos e dê mais visibilidade
-            ao seu negócio com o BairroServices.
+            Promova seus produtos no BairroServices
+            e ganhe mais visibilidade na sua região.
+            Destaque seus produtos e alcance mais clientes!
         </p>
 
         <a href="pequenos-negocios.html" class="bs-advertise-button">
-            Anuncie seu produto <span>→</span>
+            Promova seu produto <span>→</span>
         </a>
 
     </div>
 
     <div class="bs-advertise-decoration">
-        <span>SEU NEGÓCIO</span>
+        <span>SEU PRODUTO</span>
         <strong>+</strong>
-        <span>MAIS CLIENTES</span>
+        <span>MAIS VISIBILIDADE</span>
     </div>
 
 </section>
@@ -426,6 +440,105 @@
 <script src="slideshow.js"></script>
 <script src="search.js"></script>
 <script src="home-auth.js"></script>
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", async function () {
+    const grid = document.getElementById("featuredProductsGrid");
+    const section = document.getElementById("featuredProductsSection");
+
+    if (!grid || !section) return;
+
+    try {
+        const response = await fetch(
+            "https://bairroservices-backend.onrender.com/api/featured-products"
+        );
+
+        if (!response.ok) {
+            throw new Error("Could not retrieve featured products.");
+        }
+
+        const data = await response.json();
+        const products = Array.isArray(data.products) ? data.products : [];
+
+        if (products.length === 0) {
+            section.style.display = "none";
+            return;
+        }
+
+        grid.replaceChildren();
+
+        products.forEach(product => {
+            const card = document.createElement("article");
+            card.className = "bs-featured-card";
+
+            const imageContainer = document.createElement("div");
+            imageContainer.className = "bs-featured-image";
+
+            if (product.imageUrl) {
+                try {
+                    const imageUrl = new URL(product.imageUrl);
+
+                    if (imageUrl.protocol === "https:" || imageUrl.protocol === "http:") {
+                        const image = document.createElement("img");
+                        image.src = imageUrl.href;
+                        image.alt = product.name || "Produto em destaque";
+                        image.loading = "lazy";
+                        imageContainer.appendChild(image);
+                    }
+                } catch (error) {
+                    console.warn("Invalid product image URL.");
+                }
+            }
+
+            const badge = document.createElement("span");
+            badge.className = "bs-featured-badge";
+            badge.textContent = "EM DESTAQUE";
+            imageContainer.appendChild(badge);
+
+            const info = document.createElement("div");
+            info.className = "bs-featured-info";
+
+            const category = document.createElement("span");
+            category.className = "bs-featured-category";
+            category.textContent = product.category || "Produto";
+
+            const name = document.createElement("h3");
+            name.textContent = product.name || "Produto";
+
+            const business = document.createElement("p");
+            business.className = "bs-featured-business";
+            business.textContent = product.businessName || "Pequeno negócio";
+
+            const neighborhood = document.createElement("p");
+            neighborhood.className = "bs-featured-neighborhood";
+            neighborhood.textContent = product.neighborhood || "";
+
+            const price = document.createElement("p");
+            price.className = "bs-featured-price";
+
+            const numericPrice = Number(product.price);
+
+            price.textContent = Number.isFinite(numericPrice)
+                ? numericPrice.toLocaleString("pt-BR", {
+                    style: "currency",
+                    currency: "BRL"
+                })
+                : "Consulte o preço";
+
+            info.append(category, name, business, neighborhood, price);
+            card.append(imageContainer, info);
+            grid.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Featured products error:", error);
+        grid.replaceChildren();
+        section.style.display = "none";
+    }
+});
+</script>
 
 
 
