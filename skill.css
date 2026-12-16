@@ -2306,7 +2306,8 @@ font-family: sans-serif;
 
 .bs-featured-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(230px, 280px));
+    justify-content: center;
     gap: 24px;
     max-width: 1200px;
     margin: 0 auto;
@@ -2326,7 +2327,7 @@ font-family: sans-serif;
 }
 
 .bs-featured-image {
-    height: 210px;
+    height: 170px;
     position: relative;
     background: #e5efe8;
     overflow: hidden;
@@ -2419,3 +2420,4 @@ font-family: sans-serif;
         font-size: 17px;
     }
 }
+
