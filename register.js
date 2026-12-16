@@ -1,4 +1,5 @@
 
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const accountType = document.getElementById("accountType");
@@ -64,7 +65,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         try {
 
-            const response = await fetch("https://bairroservices-backend.onrender.com/api/register", {
+            const response = await fetch("https://api.bairroservices.com/api/register", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -79,48 +80,33 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-          
-console.log("Registration successful!");
-console.log("Account type:", userData.accountType);
+            console.log("Registration successful!");
+            console.log("Account type:", userData.accountType);
 
-// Save the registered user's profile in this browser session
-const dashboardUser = {
-    fullname: userData.fullname,
-    email: userData.email,
-    phone: userData.phone,
-    neighborhood: userData.neighborhood,
-    accountType: userData.accountType,
-    profession: userData.profession,
-    businessName: userData.businessName,
-    businessCategory: userData.businessCategory,
-    businessDescription: userData.businessDescription
-};
+            // Save the registered user's profile in this browser session
+            const dashboardUser = {
+                fullname: userData.fullname,
+                email: userData.email,
+                phone: userData.phone,
+                neighborhood: userData.neighborhood,
+                accountType: userData.accountType,
+                profession: userData.profession,
+                businessName: userData.businessName,
+                businessCategory: userData.businessCategory,
+                businessDescription: userData.businessDescription
+            };
 
-sessionStorage.setItem(
-    "bairroUser",
-    JSON.stringify(dashboardUser)
-);
+            sessionStorage.setItem(
+                "bairroUser",
+                JSON.stringify(dashboardUser)
+            );
 
+            alert(
+                "Cadastro realizado com sucesso! Enviamos um link de confirmação para seu e-mail. Verifique sua caixa de entrada e confirme seu endereço antes de fazer login."
+            );
 
-
-            // Redirect users to their dashboards
-          // Redirect users according to their account type
-
-if (userData.accountType === "customer") {
-
-    alert("Sua conta de cliente foi criada! Faça login para continuar.");
-
-    window.location.href = "./login.html";
-
-} else if (userData.accountType === "professional") {
-
-    window.location.href = "./professional-dashboard.html";
-
-} else if (userData.accountType === "business") {
-
-    window.location.href = "./smallbusiness-dashboard.html";
-
-}
+            // Email verification is required before login
+            window.location.href = "./login.html";
 
         } catch (error) {
 
