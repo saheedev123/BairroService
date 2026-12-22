@@ -176,9 +176,8 @@ async function loadPublicReviews() {
 
         document.getElementById("averageRating").textContent =
             totalReviews > 0 ? Number(averageRating).toFixed(1) : "â€”";
-
-        document.getElementById("averageStars").textContent =
-            totalReviews > 0 ? makeStars(averageRating) : "â˜†â˜†â˜†â˜†â˜†";
+document.getElementById("averageStars").textContent =
+    totalReviews > 0 ? makeStars(averageRating) : "\u2606".repeat(5);
 
         document.getElementById("reviewCount").textContent =
             totalReviews === 1
