@@ -62,7 +62,7 @@ function createReviewCard(review) {
     neighborhood.className = "my-review-neighborhood";
 
     neighborhood.textContent = review.neighborhood
-        ? `ðŸ“ ${review.neighborhood}`
+        ? `\u{1F4CD} ${review.neighborhood}`
         : "";
 
     header.append(professionalInfo, neighborhood);

@@ -112,7 +112,7 @@ async function loadProfessionalProfile() {
 
         document.getElementById("profileNeighborhood").textContent =
             professional.neighborhood
-                ? `ðŸ“ ${professional.neighborhood}`
+              ? `\u{1F4CD} ${professional.neighborhood}`
                 : "Localização não informada";
 
         document.getElementById("profileDescription").textContent =

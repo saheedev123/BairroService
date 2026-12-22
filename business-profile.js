@@ -409,7 +409,7 @@ if (business.logoUrl) {
 
         document.getElementById("publicBusinessNeighborhood").textContent =
             business.neighborhood
-                ? `ðŸ“ ${business.neighborhood}`
+               ? `\u{1F4CD} ${business.neighborhood}`
                 : "Localização não informada";
 
         document.getElementById("publicBusinessDescription").textContent =
