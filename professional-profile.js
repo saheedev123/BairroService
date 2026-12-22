@@ -25,10 +25,13 @@ const professionNames = {
 
 // Display stars for a rating
 function makeStars(rating) {
-    const roundedRating = Math.round(Number(rating) || 0);
+    const roundedRating = Math.max(
+        0,
+        Math.min(5, Math.round(Number(rating) || 0))
+    );
 
-    return "â˜…".repeat(roundedRating) +
-           "â˜†".repeat(5 - roundedRating);
+    return "\u2605".repeat(roundedRating) +
+           "\u2606".repeat(5 - roundedRating);
 }
 
 

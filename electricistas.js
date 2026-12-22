@@ -15,7 +15,7 @@ async function loadElectricistas() {
         );
 
         if (!response.ok) {
-            throw new Error("NÃ£o foi possÃ­vel carregar os profissionais.");
+            throw new Error("Nâo foi possã­vel carregar os profissionais.");
         }
 
         const data = await response.json();
@@ -29,7 +29,7 @@ async function loadElectricistas() {
     } catch (error) {
         console.error("Erro:", error);
         container.innerHTML = `
-            <p>NÃ£o foi possÃ­vel carregar os eletricistas.
+            <p>Nâo foi possÃ­vel carregar os eletricistas.
             Verifique se o servidor estÃ¡ funcionando.</p>
         `;
     }
@@ -42,7 +42,7 @@ function displayElectricians(list) {
 
     if (list.length === 0) {
         container.innerHTML = `
-            <p>Nenhum eletricista encontrado nesta regiÃ£o.</p>
+            <p>Nenhum eletricista encontrado nesta região.</p>
         `;
         return;
     }
@@ -96,9 +96,9 @@ function displayElectricians(list) {
             ? Math.round(averageRating)
             : 0;
 
-        stars.textContent =
-            "â˜…".repeat(filledStars) +
-            "â˜†".repeat(5 - filledStars);
+       stars.textContent =
+    "\u2605".repeat(filledStars) +
+    "\u2606".repeat(5 - filledStars);
 
         const reviewText = document.createElement("span");
         reviewText.className = "review-text";

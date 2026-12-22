@@ -99,9 +99,10 @@ function displayCarpinteiros(list) {
             ? Math.max(0, Math.min(5, Math.round(averageRating)))
             : 0;
 
-        stars.textContent =
-            "â˜…".repeat(filledStars) +
-            "â˜†".repeat(5 - filledStars);
+        
+           stars.textContent =
+    "\u2605".repeat(filledStars) +
+    "\u2606".repeat(5 - filledStars);
 
         const reviewText = document.createElement("span");
         reviewText.className = "review-text";
