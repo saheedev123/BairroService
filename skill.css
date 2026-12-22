@@ -1338,32 +1338,38 @@ font-family: sans-serif;
     }
 }
 
-@media (max-width: 650px) {
+.bs-nav {
+    flex-direction: column;
+    gap: 16px;
+    padding: 10px 0;
+}
 
-    .bs-hero-shell {
-        padding: 20px 5% 35px;
-    }
+.bs-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+}
 
-    .bs-nav {
-        flex-direction: column;
-        gap: 20px;
-    }
+.bs-brand img {
+    width: 90px;
+    height: 85px;
+    object-fit: contain;
+}
 
-    .bs-brand img {
-        width: 65px;
-        height: 60px;
-    }
+.bs-nav-links {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+}
 
-    .bs-nav-links {
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 18px;
-    }
-
-    .bs-nav-links a {
-        font-size: 13px;
-    }
+.bs-nav-links a {
+    font-size: 17px;
+    font-weight: 600;
+    padding: 8px 2px;
+}
 
     .bs-hero-layout {
         margin-top: 40px;
@@ -1424,7 +1430,7 @@ font-family: sans-serif;
         font-size: 12px;
     }
 
-}
+
 
 /* =====================================
    BAIRROSERVICES NEW HOMEPAGE HERO
@@ -1759,9 +1765,10 @@ font-family: sans-serif;
     }
 
     .bs-nav-links a {
-        font-size: 13px;
-    }
-
+    font-size: 18px;
+    font-weight: 600;
+    padding: 8px 2px;
+}
     .bs-hero-layout {
         margin-top: 40px;
     }
@@ -2421,3 +2428,44 @@ font-family: sans-serif;
     }
 }
 
+
+/* FULL-PAGE REGISTRATION BACKGROUND */
+
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+    background-color: #f3f7f4 !important;
+}
+
+body {
+    min-height: 100vh;
+    background-image: none !important;
+    background-attachment: fixed;
+}
+
+.register-container {
+    background-color: #ffffff !important;
+    opacity: 1;
+    position: relative;
+    box-sizing: border-box;
+}
+
+/* MOBILE REGISTRATION PAGE */
+
+@media (max-width: 500px) {
+    body {
+        min-height: 100vh;
+        background-color: #f3f7f4 !important;
+    }
+
+    .register-container {
+        width: calc(100% - 30px);
+        max-width: 450px;
+        margin: 20px auto;
+        padding: 22px;
+        background-color: #ffffff !important;
+        border-radius: 12px;
+        box-sizing: border-box;
+    }
+}
