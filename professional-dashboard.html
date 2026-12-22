@@ -486,13 +486,14 @@ document.getElementById("uploadPhotoButton").addEventListener("click", async fun
         );
 
         // Display the saved image from the server
-        document.getElementById("profilePreview").src =
-            "https://bairroservices-backend.onrender.com" + data.photoUrl;
+        const savedPhotoUrl = data.photoUrl.startsWith("http")
+            ? data.photoUrl
+            : "https://bairroservices-backend.onrender.com" + data.photoUrl;
+
+        document.getElementById("profilePreview").src = savedPhotoUrl;
 
         status.textContent = "Sua foto foi salva com sucesso!";
-
-        fileInput.value = "";
-
+        fileInput.value = "";     
     } catch (error) {
         console.error("Photo upload error:", error);
         status.textContent = error.message;
@@ -501,7 +502,6 @@ document.getElementById("uploadPhotoButton").addEventListener("click", async fun
         uploadButton.disabled = false;
     }
 });
-
 
 // Save professional profile (temporary browser storage)
 
@@ -512,7 +512,7 @@ document.getElementById("profileForm").addEventListener("submit", async function
     const token = sessionStorage.getItem("bairroToken");
 
     if (!user || !token) {
-        alert("Faça login novamente.");
+        alert("Faça login novamente."); 
         window.location.href = "login.html";
         return;
     }
