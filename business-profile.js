@@ -144,7 +144,7 @@ function displayBusinessProducts(products, whatsappLink, businessName) {
                 whatsappLink +
                 "?text=" +
                 encodeURIComponent(
-                    `OlÃ¡! Encontrei o produto "${product.name}" no perfil de ${businessName} no BairroServices. Gostaria de mais informaÃ§Ãµes.`
+                    `Olá¡! Encontrei o produto "${product.name}" no perfil de ${businessName} no BairroServices. Gostaria de mais informaÃ§Ãµes.`
                 );
 
             contactButton.target = "_blank";
@@ -306,7 +306,7 @@ document.getElementById("orderEnquiryForm").addEventListener(
             }
 
             status.textContent =
-                "Sua solicitaÃ§Ã£o foi enviada e salva com sucesso!";
+                "Sua  solicitação foi enviada e salva com sucesso!";
 
             status.style.color = "#26734d";
 
@@ -317,14 +317,14 @@ document.getElementById("orderEnquiryForm").addEventListener(
             if (currentBusinessWhatsapp) {
 
                 const whatsappMessage =
-                    `OlÃ¡ ${currentBusinessName}! Enviei uma solicitaÃ§Ã£o pelo BairroServices.\n\n` +
+                    `Olá¡ ${currentBusinessName}! Enviei uma solicitação pelo BairroServices.\n\n` +
                     `Produto: ${selectedProduct.name}\n` +
                     `Quantidade: ${quantity}\n` +
                     `Valor estimado: ${(Number(selectedProduct.price) * quantity).toLocaleString("pt-BR", {
                         style: "currency",
                         currency: "BRL"
                     })}\n\n` +
-                    `Minha mensagem: ${message || "Gostaria de mais informaÃ§Ãµes sobre o produto."}`;
+                    `Minha mensagem: ${message || "Gostaria de mais informações sobre o produto."}`;
 
                 whatsappLink.href =
                     currentBusinessWhatsapp +
@@ -335,7 +335,7 @@ document.getElementById("orderEnquiryForm").addEventListener(
 
             }
 
-            button.textContent = "SolicitaÃ§Ã£o enviada";
+            button.textContent = "Solicitação enviada";
 
         } catch (error) {
 
@@ -456,7 +456,7 @@ if (business.logoUrl) {
                 business.whatsappLink +
                 "?text=" +
                 encodeURIComponent(
-                    `OlÃ¡ ${business.businessName}, encontrei seu negãcio no BairroServices e gostaria de saber mais sobre seus produtos.`
+                    `Olá¡ ${business.businessName}, encontrei seu negãcio no BairroServices e gostaria de saber mais sobre seus produtos.`
                 );
 
             whatsappButton.hidden = false;
