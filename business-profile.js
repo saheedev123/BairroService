@@ -95,7 +95,7 @@ function displayBusinessProducts(products, whatsappLink, businessName) {
 
                 const placeholder = document.createElement("div");
                 placeholder.className = "product-image-placeholder";
-                placeholder.textContent = "Foto não disponã­vel";
+                placeholder.textContent = "Foto não disponi­vel";
 
                 imageArea.appendChild(placeholder);
             };
@@ -106,7 +106,7 @@ function displayBusinessProducts(products, whatsappLink, businessName) {
 
             const placeholder = document.createElement("div");
             placeholder.className = "product-image-placeholder";
-            placeholder.textContent = "Foto não disponã­vel";
+            placeholder.textContent = "Foto não disponível";
 
             imageArea.appendChild(placeholder);
         }
@@ -418,8 +418,8 @@ if (business.logoUrl) {
 
         document.getElementById("publicProductCount").textContent =
             data.totalProducts === 1
-                ? "1 produto disponÃ­vel"
-                : `${data.totalProducts || 0} produtos disponã­veis`;
+                ? "1 produto disponível"
+                : `${data.totalProducts || 0} produtos disponíveis`;
 
         // Business cover image
         const cover = document.getElementById("businessCover");
