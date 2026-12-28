@@ -456,7 +456,7 @@ if (business.logoUrl) {
                 business.whatsappLink +
                 "?text=" +
                 encodeURIComponent(
-                    `Olá! ${business.businessName}, encontrei seu negãcio no BairroServices e gostaria de saber mais sobre seus produtos.`
+                    `Olá! ${business.businessName}, encontrei seu negócio no BairroServices e gostaria de saber mais sobre seus produtos.`
                 );
 
             whatsappButton.hidden = false;
