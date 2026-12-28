@@ -106,7 +106,7 @@ function displayBusinessProducts(products, whatsappLink, businessName) {
 
             const placeholder = document.createElement("div");
             placeholder.className = "product-image-placeholder";
-            placeholder.textContent = "Foto nÃ£o disponã­vel";
+            placeholder.textContent = "Foto não disponã­vel";
 
             imageArea.appendChild(placeholder);
         }
@@ -144,7 +144,7 @@ function displayBusinessProducts(products, whatsappLink, businessName) {
                 whatsappLink +
                 "?text=" +
                 encodeURIComponent(
-                    `Olá¡! Encontrei o produto "${product.name}" no perfil de ${businessName} no BairroServices. Gostaria de mais informaÃ§Ãµes.`
+                    `Olá! Encontrei o produto "${product.name}" no perfil de ${businessName} no BairroServices. Gostaria de mais informações.`
                 );
 
             contactButton.target = "_blank";
@@ -317,7 +317,7 @@ document.getElementById("orderEnquiryForm").addEventListener(
             if (currentBusinessWhatsapp) {
 
                 const whatsappMessage =
-                    `Olá¡ ${currentBusinessName}! Enviei uma solicitação pelo BairroServices.\n\n` +
+                    `Olá! ${currentBusinessName}! Enviei uma solicitação pelo BairroServices.\n\n` +
                     `Produto: ${selectedProduct.name}\n` +
                     `Quantidade: ${quantity}\n` +
                     `Valor estimado: ${(Number(selectedProduct.price) * quantity).toLocaleString("pt-BR", {
@@ -456,7 +456,7 @@ if (business.logoUrl) {
                 business.whatsappLink +
                 "?text=" +
                 encodeURIComponent(
-                    `Olá¡ ${business.businessName}, encontrei seu negãcio no BairroServices e gostaria de saber mais sobre seus produtos.`
+                    `Olá! ${business.businessName}, encontrei seu negãcio no BairroServices e gostaria de saber mais sobre seus produtos.`
                 );
 
             whatsappButton.hidden = false;
