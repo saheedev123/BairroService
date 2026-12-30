@@ -2469,3 +2469,20 @@ body {
         box-sizing: border-box;
     }
 }
+.bs-featured-store-link {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 16px;
+    background: #173f32;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+.bs-featured-store-link:hover {
+    background: #26734d;
+    color: #ffffff;
+}
