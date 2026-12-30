@@ -452,7 +452,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     try {
         const response = await fetch(
-            "https://bairroservices-backend.onrender.com/api/featured-products"
+            "https://api.bairroservices.com/api/featured-products"
         );
 
         if (!response.ok) {
@@ -516,18 +516,38 @@ document.addEventListener("DOMContentLoaded", async function () {
             neighborhood.textContent = product.neighborhood || "";
 
             const price = document.createElement("p");
-            price.className = "bs-featured-price";
+price.className = "bs-featured-price";
 
-            const numericPrice = Number(product.price);
+const numericPrice = Number(product.price);
 
-            price.textContent = Number.isFinite(numericPrice)
-                ? numericPrice.toLocaleString("pt-BR", {
-                    style: "currency",
-                    currency: "BRL"
-                })
-                : "Consulte o preço";
+price.textContent = Number.isFinite(numericPrice)
+    ? numericPrice.toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    })
+    : "Consulte o preço";
 
-            info.append(category, name, business, neighborhood, price);
+// Link to the business owner's public store
+const storeLink = document.createElement("a");
+
+storeLink.className = "bs-featured-store-link";
+storeLink.textContent = "Ver loja e outros produtos";
+
+if (product.ownerId) {
+    storeLink.href =
+        `business-profile.html?id=${encodeURIComponent(product.ownerId)}`;
+} else {
+    storeLink.hidden = true;
+}
+
+info.append(
+    category,
+    name,
+    business,
+    neighborhood,
+    price,
+    storeLink
+);
             card.append(imageContainer, info);
             grid.appendChild(card);
         });
